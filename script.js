@@ -74,37 +74,37 @@ const refs = {
 const goals = [
   [
     "Education",
-    "One quarter at a time",
+    "One step closer to graduation",
     "I’ll keep moving toward my Applied Computing degree and cybersecurity minor at UW Bothell.",
     "Map out my remaining classes for spring 2028 graduation.|Finish winter quarter and review what worked.|Complete spring quarter and plan my fall courses.|Finish fall quarter and check my degree progress.",
   ],
   [
     "Cybersecurity",
-    "My first role in security",
+    "My first cybersecurity internship",
     "I’ll work toward a summer cybersecurity internship and aim to pass the CCNA by the end of 2027.",
     "Document one networking lab and add it to my résumé.|Apply for cybersecurity internships and track replies.|Practice explaining a lab in a mock interview.|Review weak topics and complete a timed practice exam.|Take the CCNA when I’m ready.",
   ],
   [
     "Development",
-    "A better choir rehearsal",
+    "Building for my choir",
     "I’ll put an early version of my choir website in singers’ hands and let their feedback guide what I build next.",
     "Share a first version during the first few months.|Watch a singer find a song, open the score and play the audio on a phone.|Ask what slowed them down.|Use a quarter break to fix the biggest issue and test again.",
   ],
   [
     "Personal growth",
-    "Time to spare",
+    "Learning to be consistent",
     "I’ll build routines that help me start earlier and arrive without rushing.",
     "Try a week of waking at 7 AM and going to bed before 11 PM.|Plan tomorrow’s first task each evening for a week.|Start an assignment the day I receive it.|Leave enough time to arrive 5–10 minutes early for a week.",
   ],
   [
     "Faith",
-    "Cover to cover",
+    "66 books. One year.",
     "I’ll read the whole Bible, usually three or four chapters a day. Each month I’ll check my place and adjust my pace.",
     "March · Reach 25% of my reading plan.|June · Reach halfway.|September · Reach 75%.|December · Finish all 66 books.",
   ],
   [
     "Guitar",
-    "Five simple songs",
+    "Five songs by December",
     "I’ll learn five songs I can play all the way through, with steady rhythm and clean chord changes.",
     Array.from(
       { length: 5 },
@@ -113,19 +113,40 @@ const goals = [
   ],
   [
     "Adventure",
-    "Eleven Washington hikes",
+    "Eleven trails to explore",
     "I’ll make room for winter camp, summer camp and a mix of trails across Washington. My tentative split is 3 easy, 4 moderate and 4 difficult.",
     "Go to winter camp.|Complete three easy hikes.|Complete four moderate hikes.|Go to summer camp.|Complete four difficult hikes if I’m ready.",
   ],
 ];
-const reasons = [
-  "I’m working toward spring 2028. Before each quarter starts, I’ll choose my classes with the next one in mind.",
-  "I want to be able to sit down with an interviewer, open a network diagram from my home lab and explain how I built it.",
-  "My test is simple. Can a choir member find tonight’s song on a phone and hear their part before rehearsal starts?",
-  "I know how a rushed morning feels. I’ll start the evening before, with tomorrow’s first task already picked out.",
-  "Three or four chapters a day gives me a rhythm I can return to, even during exams.",
-  "I’m still learning. By December I’d like to pick up the guitar and play five songs without stopping to look up the next chord.",
-  "I want to see Washington at walking speed, from my first short loop to a long climb with a view of the glaciers.",
+const voices = [
+  [
+    "I’m studying Applied Computing at UW Bothell. When I choose classes, I have to think about what each one opens up next quarter.",
+    "I picture crossing campus after my last final of 2027, knowing which classes stand between me and graduation in spring 2028.",
+  ],
+  [
+    "Some CCNA practice questions still make me stop and draw out the network. My home lab gives me a place to try things until they make sense.",
+    "I picture my first summer internship in cybersecurity. Someone asks how a packet gets across the network, and I can walk them through it.",
+  ],
+  [
+    "I’m building a place where singers can find their music. My first version only needs to do a few things well.",
+    "I hand a singer my phone before rehearsal. They find tonight’s song, open the score and hear their part without asking me where to tap.",
+  ],
+  [
+    "I know the feeling of leaving five minutes late and hoping I can make it up on the way. I want to change what happens the night before.",
+    "I’m outside the classroom five minutes early. I’ve slept enough, my assignment is in, and I have time to catch up with a friend.",
+  ],
+  [
+    "I want a reading habit that survives exam weeks. Three or four chapters a day feels like a pace I can come back to.",
+    "It’s December. I finish the last chapter of Revelation and look back at the passages I marked throughout the year.",
+  ],
+  [
+    "I’m still learning guitar. Sometimes my strumming stops while my fingers look for the next chord.",
+    "I sit down with my guitar and play five simple songs from beginning to end, keeping the beat through every chord change.",
+  ],
+  [
+    "I’m choosing Washington hikes that give me room to build stamina. I’ll start with short walks and adjust the harder ones as I go.",
+    "I picture looking through eleven trail photos, remembering who came along and which climb made us stop to catch our breath.",
+  ],
 ];
 const progress = [0, 0, 0, 0, 0, 0, 0]; // Update each number manually as steps are completed.
 goals[5][3] =
@@ -162,6 +183,7 @@ goals.forEach(([name, title], i) => {
   } else
     p.style.backgroundPosition =
       (i % 2) * 100 + "% " + Math.floor(i / 2) * 50 + "%";
+  b.setAttribute("aria-haspopup", "dialog");
   b.onclick = () => selectGoal(i, true);
   $("mosaic").append(b);
 });
@@ -179,7 +201,7 @@ reader.addEventListener("close", () =>
   document.documentElement.classList.remove("reading"),
 );
 function move(d) {
-  selectGoal((active + d + goals.length) % goals.length, true);
+  selectGoal((active + d + goals.length) % goals.length, d);
 }
 $("prev").onclick = () => move(-1);
 $("next").onclick = () => move(1);
@@ -211,48 +233,60 @@ function swipe(el, fn) {
   );
 }
 swipe($("story"), move);
-function selectGoal(i, jump) {
+function selectGoal(i, direction) {
   active = i;
   $("position").textContent = "Story " + (i + 1) + " of " + goals.length;
-  let [name, title, desc, steps] = goals[i],
-    list = steps.split("|");
+  let [name, title, desc, steps] = goals[i];
+  const story = $("story");
   [...$("mosaic").children].forEach((b, j) =>
     b.setAttribute("aria-pressed", i === j),
   );
-  $("story").innerHTML =
-    "<div><small>0" +
-    (i + 1) +
-    " / " +
-    name +
-    "</small><h3>" +
-    title +
-    "</h3><p>" +
-    reasons[i] +
-    "</p><p>" +
-    desc +
-    '</p><a href="' +
-    (i === 6 ? "#trails" : "#vision") +
-    '">' +
-    (i === 6 ? "Explore the trails ↓" : "All goals ↑") +
-    "</a></div><div><small>My steps · " +
-    (progress[i]
-      ? progress[i] + " of " + list.length + " complete"
-      : "Planned") +
-    "</small><ol>" +
-    list
-      .map((s, j) => "<li>" + (j < progress[i] ? "✓ " : "") + s + "</li>")
-      .join("") +
-    "</ol></div>";
-  const link = $("story").querySelector("a");
-  if (i !== 6) link.remove();
-  else link.onclick = closeStory;
+  story.innerHTML = `<div><div class="storyPhoto" aria-hidden="true"></div><small>${name}</small><h3>${title}</h3>
+ <div class="switch"><button aria-pressed="true">Now · 2026</button><button aria-pressed="false">My 2027</button></div><p class="voice"></p></div>
+ <div><small>My steps · ${progress[i] ? progress[i] + " complete" : "Planned"}</small><p>${desc}</p><ol>${steps
+   .split("|")
+   .map((step, j) => "<li>" + (j < progress[i] ? "✓ " : "") + step + "</li>")
+   .join(
+     "",
+   )}</ol>${i === 6 ? '<a href="#trails">Explore the trails ↓</a>' : ""}</div>`;
+  const orig = getComputedStyle($("mosaic").children[i].firstChild),
+    container = story.querySelector(".storyPhoto"),
+    pic =
+      i === 0 || i === 6
+        ? container
+        : container.appendChild(document.createElement("span"));
+  if (i === 3) pic.className = "clock";
+  pic.style.backgroundImage = orig.backgroundImage;
+  pic.style.backgroundPosition = orig.backgroundPosition;
+  pic.style.backgroundSize =
+    i === 0 || i === 6 ? "cover" : i === 3 ? "203% 307%" : "202% 202%";
+  function perspective(n) {
+    story.querySelector(".voice").textContent = voices[i][n];
+    story
+      .querySelectorAll(".switch button")
+      .forEach((b, j) => b.setAttribute("aria-pressed", n === j));
+  }
+  story
+    .querySelectorAll(".switch button")
+    .forEach((b, n) => (b.onclick = () => perspective(n)));
+  perspective(0);
+  if (i === 6) story.querySelector("a").onclick = closeStory;
   if (!reader.open) {
     reader.showModal();
     document.documentElement.classList.add("reading");
-  }
-  $("story").scrollTop = 0;
+  } else if (!prefers.matches)
+    story.animate(
+      [
+        {
+          transform: "translateX(" + (direction < 0 ? -32 : 32) + "px)",
+          opacity: 0.45,
+        },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 270, easing: "ease-out" },
+    );
+  story.scrollTop = 0;
 }
-
 const hikes = [
   ["Nisqually Vista", 1.2, 200, 98, 0, "Paradise meadows", "July"],
   ["Silver Forest", 1.6, 150, 18, 1, "Emmons Vista area", "July"],
@@ -275,6 +309,56 @@ const hikes = [
   ["Summerland", 8.4, 2100, 33, 10, "Summerland", "September"],
 ];
 const levels = ["Easy", "Moderate", "Difficult"];
+const notes = [
+  "I’ll start with a short paved loop and look for the glacier viewpoint.",
+  "I’ll take the longer walk beyond the Emmons overlooks.",
+  "I’ll make a slow loop through the meadows above Sunrise.",
+  "Two lakes in one walk. I’ll leave time to pause at both.",
+  "I’ll bring my camera for the meadows near Tipsoo Lake.",
+  "My goal is to keep a steady pace along the ridge from Sunrise.",
+  "I’ll look back toward the mountain from the lookout.",
+  "This is a shorter outing with a steep climb to the falls.",
+  "I’ll save this loop above Paradise for a clear day.",
+  "This is my longer practice hike before Summerland.",
+  "My longest planned outing. I’ll reassess after Glacier Basin.",
+];
+const rail = $("routes");
+function trailStatus() {
+  const count = rail.children.length;
+  const miles = hikes
+    .filter((h, i) => {
+      const f = [...$("filters").children].findIndex(
+        (b) => b.getAttribute("aria-pressed") === "true",
+      );
+      return !f || f === (i < 3 ? 1 : i < 7 ? 2 : 3);
+    })
+    .reduce((a, h) => a + h[1], 0);
+  $("total").textContent =
+    count + " trails · " + miles.toFixed(1) + " planned miles";
+  updateArrows();
+}
+function updateArrows() {
+  $("backTrail").disabled = rail.scrollLeft < 2;
+  $("nextTrail").disabled =
+    rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+}
+function slideTrail(d) {
+  rail.scrollBy({
+    left: d * (rail.children[1].offsetLeft - rail.children[0].offsetLeft),
+    behavior: prefers.matches ? "instant" : "smooth",
+  });
+}
+$("backTrail").onclick = () => slideTrail(-1);
+$("nextTrail").onclick = () => slideTrail(1);
+rail.onscroll = updateArrows;
+window.addEventListener("resize", updateArrows);
+rail.onkeydown = (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    slideTrail(e.key === "ArrowLeft" ? -1 : 1);
+  }
+};
+
 function trails(f) {
   [...$("filters").children].forEach((b, i) =>
     b.setAttribute("aria-pressed", i === f),
@@ -284,9 +368,11 @@ function trails(f) {
       let level = i < 3 ? 0 : i < 7 ? 1 : 2;
       return f && level !== f - 1
         ? ""
-        : `<a class=route href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} ↗</strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a>`;
+        : `<article class=route><a href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} ↗</strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a><details><summary>Trail notes</summary><p>${notes[i]}</p></details></article>`;
     })
     .join("");
+  rail.scrollLeft = 0;
+  trailStatus();
 }
 ["All 11", "Easy 3", "Moderate 4", "Difficult 4"].forEach((x, i) => {
   let b = document.createElement("button");
@@ -410,57 +496,140 @@ const backdrops = [9, 13, 11, 2, 3, 8, 12, 7].map((x, i) => {
   im.src = photos[x];
   return im;
 });
+function idea(text) {
+  const rules = [
+    [
+      /guitar|music|song|piano/i,
+      "Practice two chords for ten minutes tonight.",
+    ],
+    [/read|book|bible/i, "Read the first chapter after breakfast."],
+    [/hike|hiking|trail/i, "Choose a short local trail and check access."],
+    [/intern|job|career/i, "Find one opening and list its requirements."],
+    [
+      /ccna|exam|study|course/i,
+      "Try five practice questions and review mistakes.",
+    ],
+    [/build|website|code|app/i, "Sketch the first screen on paper today."],
+    [/save|money|budget/i, "Write down today’s expenses before bed."],
+    [/run|fitness|exercise|walk/i, "Schedule a short walk this week."],
+    [/sleep|early/i, "Set a reminder to start winding down tonight."],
+  ];
+  return (
+    rules.find(([pattern]) => pattern.test(text))?.[1] ||
+    "Set aside 15 minutes tomorrow to begin."
+  );
+}
+let photoJob = 0;
+$("local").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const job = ++photoJob;
+  const url = URL.createObjectURL(file),
+    im = new Image();
+  try {
+    im.src = url;
+    await im.decode();
+    if (job !== photoJob) return;
+    if (backdrops.length === 8)
+      $("photo").add(new Option("My photo", "personal"));
+    backdrops[8] = im;
+    $("photo").selectedIndex = 8;
+    $("notice").textContent = "Your photo stays on this device.";
+    draw();
+  } catch {
+    $("notice").textContent = "Choose a readable JPG, PNG or WebP file.";
+  } finally {
+    URL.revokeObjectURL(url);
+    e.target.value = "";
+  }
+};
 function draw() {
-  let w = (cv.width = [1080, 1080, 1920][$("size").selectedIndex]),
-    h = (cv.height = [1920, 1350, 1080][$("size").selectedIndex]),
-    im = backdrops[$("photo").selectedIndex],
-    dark = $("ink").selectedIndex,
-    wide = w > h;
-  if (!im.naturalWidth) return;
-  let z = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+  const fmt = $("size").selectedIndex,
+    w = (cv.width = [1080, 1080, 1920][fmt]),
+    h = (cv.height = [1920, 1350, 1080][fmt]);
+  $("device").className = ["phone", "social", "desktop"][fmt];
+  const im = backdrops[$("photo").selectedIndex];
+  if (!im?.naturalWidth) return;
+  const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
   ctx.drawImage(
     im,
-    (w - z * im.naturalWidth) / 2,
-    (h - z * im.naturalHeight) / 2,
-    z * im.naturalWidth,
-    z * im.naturalHeight,
+    (w - scale * im.naturalWidth) / 2,
+    (h - scale * im.naturalHeight) / 2,
+    scale * im.naturalWidth,
+    scale * im.naturalHeight,
   );
-  let g = ctx.createLinearGradient(0, 0, wide ? w : 0, wide ? 0 : h),
-    color = dark ? "251,242,222" : "16,18,24";
-  g.addColorStop(0, "rgba(" + color + "," + (wide ? 0.94 : 0.12) + ")");
-  g.addColorStop(0.48, "rgba(" + color + ",.76)");
-  g.addColorStop(1, "rgba(" + color + "," + (wide ? 0.08 : 0.92) + ")");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  let x = 86,
-    y = h - (wide ? 945 : 1030),
-    ink = dark ? "#242127" : "#fffaf3",
-    accent = dark ? "#653409" : "#ffd39f";
-  function line(t, size, face, c = ink) {
-    ctx.font = size + "px " + face;
-    while (ctx.measureText(t).width > 902 && size > 29)
-      ctx.font = --size + "px " + face;
-    ctx.fillStyle = c;
-    ctx.fillText(t, x, y, 902);
+  const dark = $("ink").selectedIndex,
+    mode = $("design").selectedIndex,
+    place = $("placement").selectedIndex;
+  const face = ["Georgia", "Arial", "monospace"][$("font").selectedIndex];
+  const ink = dark ? "#211e1a" : "#fffaf2",
+    accent = dark ? "#6d3613" : "#ffdaac",
+    base = dark ? "253,244,226" : "14,19,26";
+  const rows = [...fields.children],
+    bh = 300 + rows.length * 204;
+  const x = place === 2 ? (w - 900) / 2 : place === 3 ? w - 980 : 80;
+  const y =
+    place === 1
+      ? 85
+      : place === 2
+        ? (h - bh) / 2
+        : place === 3
+          ? h - bh - 85
+          : fmt === 2
+            ? 85
+            : h - bh - 110;
+  ctx.save();
+  ctx.translate(x, y);
+  if (mode === 0) {
+    const g = ctx.createLinearGradient(0, -350, 0, bh + 340);
+    [0, 0.3, 0.7, 1].forEach((v, j) =>
+      g.addColorStop(
+        v,
+        "rgba(" + base + "," + [0.1, 0.76, 0.82, 0.15][j] + ")",
+      ),
+    );
+    ctx.fillStyle = g;
+    ctx.fillRect(-x, -y, w, h);
+  } else {
+    ctx.fillStyle = "rgba(" + base + "," + (mode === 1 ? 0.88 : 0.78) + ")";
+    ctx.fillRect(-42, -35, 984, bh + 70);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = mode === 1 ? 2 : 7;
+    if (mode === 1) ctx.strokeRect(-24, -17, 948, bh + 34);
+
+    if (mode === 2) {
+      ctx.fillStyle = accent;
+      ctx.fillRect(-42, -35, 7, bh + 70);
+    }
   }
-  line("M Y   V I S I O N", 27, "Arial", accent);
-  y += 135;
-  line("2027", 142, "Georgia");
-  y += 48;
-  line($("motto").value.trim(), 36, "Georgia");
-  y += 40;
-  [...fields.children].forEach((d, i) => {
-    let [a, b] = d.querySelectorAll("input");
+  const center = mode === 1;
+  ctx.textAlign = center ? "center" : "left";
+  function line(t, dy, size, color = ink, font = face) {
+    ctx.fillStyle = color;
+    ctx.font = size + "px " + font;
+    while (ctx.measureText(t).width > 895 && size > 27)
+      ctx.font = --size + "px " + font;
+    ctx.fillText(t, center ? 450 : 0, dy, 895);
+  }
+  line(
+    mode === 2 ? "F I E L D   N O T E S" : "M Y   V I S I O N",
+    45,
+    26,
+    accent,
+    "Arial",
+  );
+  line("2027", 175, 134);
+  line($("motto").value.trim(), 240, 38);
+  rows.forEach((row, i) => {
+    const [a, b] = row.querySelectorAll("input"),
+      top = 280 + i * 204;
     ctx.fillStyle = accent;
-    ctx.fillRect(x, y, 904, 1);
-    y += 46;
-    line("0" + (i + 1), 25, "Arial", accent);
-    y += 60;
-    line(a.value.trim() || "My goal", 52, "Georgia");
-    y += 48;
-    line(b.value.trim(), 35, "Arial");
-    y += wide ? 48 : 68;
+    ctx.fillRect(center ? 380 : 0, top, center ? 140 : 900, 2);
+    line("0" + (i + 1), top + 47, 25, accent, "Arial");
+    line(a.value.trim() || "My goal", top + 110, 53);
+    line(b.value.trim(), top + 165, 36, ink, face);
   });
+  ctx.restore();
 }
 function refresh() {
   $("remove").hidden = fields.children.length === 1;
@@ -473,6 +642,21 @@ $("add").onclick = () => {
     "<label>Goal " +
     (fields.children.length + 1) +
     '<input required pattern=".*[^ ].*" maxlength=32 placeholder="Learn a song"></label><input aria-label="First step" maxlength=48 placeholder="First step (optional)">';
+  const suggest = document.createElement("button");
+  suggest.type = "button";
+  suggest.className = "suggest";
+  suggest.textContent = "Suggest a first step";
+  const [goal, step] = d.querySelectorAll("input");
+  suggest.onclick = () => {
+    if (!goal.value.trim()) {
+      goal.focus();
+      return;
+    }
+    step.value = idea(goal.value);
+    form.oninput();
+  };
+  step.oninput = () => (suggest.hidden = !!step.value);
+  d.append(suggest);
   fields.append(d);
   refresh();
 };
@@ -483,14 +667,18 @@ $("remove").onclick = () => {
 $("add").click();
 window.addEventListener("load", draw);
 form.oninput = () => {
+  fields
+    .querySelectorAll(".suggest")
+    .forEach((b) => (b.hidden = !!b.previousElementSibling.value));
   draw();
-  $("sample").hidden = Array.from(form.querySelectorAll("input")).some(
+  $("sample").hidden = Array.from(fields.querySelectorAll("input")).some(
     (input) => input.value.trim(),
   );
 };
 $("sample").onclick = () => {
   fields.firstChild.querySelector("input").value = "Play a song for my family";
-  fields.firstChild.lastChild.value = "Practice the first two chords tonight";
+  fields.firstChild.querySelectorAll("input")[1].value =
+    "Practice the first two chords tonight";
   form.oninput();
 };
 form.onsubmit = (e) => {

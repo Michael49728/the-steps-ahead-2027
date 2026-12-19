@@ -16,7 +16,10 @@
       property="og:description"
       content="Seven goals, four seasons and a first step you can take today."
     />
-    <meta property="og:image" content="assets/cover.jpg" />
+    <meta
+      property="og:image"
+      content="https://michael49728.github.io/the-steps-ahead-2027/assets/cover.jpg"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -72,14 +75,19 @@
       <div>
         <div class="tag">My 2027 vision board</div>
         <h1>The Steps<br /><i>Ahead</i></h1>
+        <p class="intro">
+          I’m Michael, an Applied Computing student at UW Bothell. This year
+          I’ll build a website for my choir, grow in my faith and get out on
+          Washington’s trails.
+        </p>
         <blockquote>
-          “Many are the plans in a person’s heart,<br />but it is the Lord’s
+          “Many are the plans in a person’s heart,<br />but it is the LORD’s
           purpose that prevails.”<cite>Proverbs 19:21 · NIV</cite>
         </blockquote>
       </div>
       <div class="foot">
-        <a class="pill" href="#vision">Explore my vision <b>↓</b></a
-        ><span>Seven goals &nbsp; / &nbsp; Four seasons</span>
+        <a class="pill" href="#vision">Explore my vision ↓</a
+        ><a class="pill ghost" href="#create">Create your own ↗</a>
       </div>
     </header>
     <section id="vision">
@@ -92,7 +100,7 @@
       <div id="mosaic"></div>
       <dialog id="reader" aria-label="Goal stories">
         <div class="bar">
-          <small id="position"></small
+          <small id="position" aria-live="polite"></small
           ><button id="exitStory" aria-label="Close story" autofocus>
             Close ×
           </button>
@@ -111,7 +119,14 @@
         time for winter and summer camp, too.
       </p>
       <div class="tabs" id="filters"></div>
-      <div id="routes"></div>
+      <div class="trailbar">
+        <span id="total" aria-live="polite"></span>
+        <div>
+          <button id="backTrail" aria-label="Previous hikes">←</button>
+          <button id="nextTrail" aria-label="Next hikes">→</button>
+        </div>
+      </div>
+      <div id="routes" aria-label="Hiking shortlist" tabindex="0"></div>
       <p class="muted">
         My shortlist • Round-trip miles and elevation gain from the linked
         National Park Service guides. Difficulty reflects my own goals. Dates
@@ -132,8 +147,8 @@
       <small>04 &nbsp; / &nbsp; Your turn</small>
       <h2>What will <i>you</i> do in 2027?</h2>
       <p>
-        Choose up to three goals and a first step for each. Your words stay on
-        this page and clear when you reload.
+        Pick up to three goals. Add a first step to each, then save your card.
+        Your text and any photo you choose stay in your browser.
       </p>
       <div class="editor">
         <form autocomplete="off">
@@ -147,15 +162,48 @@
               maxlength="44"
               placeholder="A reminder for the year"
           /></label>
-          <div class="row">
-            <label>Photograph<select id="photo"></select></label
-            ><label
-              >Lettering<select id="ink">
-                <option>Light</option>
-                <option>Dark</option>
+          <details class="custom">
+            <summary>Customize your card</summary>
+            <div class="pairing">
+              <label
+                >Design<select id="design">
+                  <option>Horizon</option>
+                  <option>Postcard</option>
+                  <option>Journal</option>
+                </select></label
+              ><label
+                >Typeface<select id="font">
+                  <option>Classic serif</option>
+                  <option>Modern sans</option>
+                  <option>Monospace</option>
+                </select></label
+              >
+            </div>
+            <div class="pairing">
+              <label>Photograph<select id="photo"></select></label
+              ><label
+                >Lettering<select id="ink">
+                  <option>Light</option>
+                  <option>Dark</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Use a photo from your device<input
+                id="local"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+            /></label>
+            <div role="status" id="notice"></div>
+            <label
+              >Text position<select id="placement">
+                <option>Automatic</option>
+                <option>Top left</option>
+                <option>Center</option>
+                <option>Bottom right</option>
               </select></label
             >
-          </div>
+          </details>
           <label
             >Format<select id="size">
               <option>Phone · 1080 × 1920</option>
@@ -166,34 +214,157 @@
           <button class="pill">Download PNG ↓</button>
         </form>
         <div id="preview">
-          <canvas
-            id="card"
-            width="1080"
-            height="1920"
-            aria-label="Live card preview"
-          ></canvas>
+          <div id="device" class="phone">
+            <canvas
+              id="card"
+              width="1080"
+              height="1920"
+              aria-label="Live card preview"
+            ></canvas>
+          </div>
         </div>
       </div>
     </section>
     <footer>
       <div id="dusk">
         <blockquote>
-          “In their hearts humans plan their course, but the Lord establishes
+          “In their hearts humans plan their course, but the LORD establishes
           their steps.”<cite>Proverbs 16:9 · NIV</cite>
         </blockquote>
       </div>
+      <div class="signature">
+        <h3>Michael Portash</h3>
+        <p>Applied Computing · University of Washington Bothell</p>
+        <a href="https://github.com/michael49728" target="_blank" rel="noopener"
+          >GitHub ↗</a
+        >
+        &nbsp;
+        <a
+          href="https://www.linkedin.com/in/michael-portash-759518283/"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn ↗</a
+        >
+      </div>
+      <details id="credits">
+        <summary>Credits &amp; sources</summary>
+        <p>
+          I created this board with ChatGPT for the Handshake AI Skills Studio
+          2027 Vision Board Challenge. The cover, campus, seasonal photos,
+          mountain overlook and closing sunset are from my collection. ChatGPT
+          generated the home lab, choir, alarm clock, Bible and guitar
+          illustrations.
+        </p>
+        <p>
+          The National Park Service provided the following park photographs.
+          Each trail links to the guide I used for its distance and elevation
+          gain. The seasons reflect my own plans.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://www.nps.gov/places/nisqually-vista-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Nisqually Vista ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/emmons-vista-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Emmons Vista ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/sunrise-sourdough-ridge-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Sunrise Nature Trail ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/bench-and-snow-lake-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Bench & Snow Lakes ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/tipsoo-lake.htm"
+              target="_blank"
+              rel="noopener"
+              >Tipsoo Lake ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/mora/planyourvisit/sunrise.htm"
+              target="_blank"
+              rel="noopener"
+              >Sourdough Ridge, Sunrise area and Mount Rainier at dawn ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/comet-falls-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Comet Falls ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/mora/planyourvisit/paradise.htm"
+              target="_blank"
+              rel="noopener"
+              >Paradise meadow · M. Larson ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/summerland-trailhead.htm"
+              target="_blank"
+              rel="noopener"
+              >Summerland ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/mora/planyourvisit/winter.htm"
+              target="_blank"
+              rel="noopener"
+              >Winter meadow ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/mora/planyourvisit/ohanapecosh.htm"
+              target="_blank"
+              rel="noopener"
+              >Eastside Trail · C. Roundtree ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nps.gov/places/reflection-lakes.htm"
+              target="_blank"
+              rel="noopener"
+              >Reflection Lakes ↗</a
+            >
+          </li>
+        </ul>
+        <p class="muted">
+          Scripture quotations from the Holy Bible, New International Version®
+          (NIV®).<br />Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used
+          by permission. All rights reserved worldwide.
+        </p>
+      </details>
       <a href="#top">Back to the beginning ↑</a>
-      <p class="muted">
-        Cover, campus, seasonal, adventure overlook and sunset photos from my
-        own collection. National park photography courtesy of the
-        <a href="https://www.nps.gov/mora/planyourvisit/sunrise.htm"
-          >National Park Service</a
-        >. Paradise meadow by M. Larson, Eastside Trail by C. Roundtree.<br />ChatGPT
-        generated the home lab, choir, alarm clock, Bible and guitar scenes.
-        Scripture quotations from the Holy Bible, New International Version®
-        (NIV®).<br />Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used by
-        permission. All rights reserved worldwide.
-      </p>
     </footer>
     <script src="assets/card-photos.js"></script>
     <script src="script.js"></script>

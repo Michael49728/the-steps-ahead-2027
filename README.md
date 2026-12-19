@@ -1,5 +1,7 @@
 # The Steps Ahead | My 2027 Vision Board
 
+[View the live board](https://michael49728.github.io/the-steps-ahead-2027/)
+
 ![The Steps Ahead, a sunset over the water](assets/cover.jpg)
 
 One moment I picture for 2027 is a choir member opening my website on their phone, finding the right song and hearing their part before rehearsal. My first step is to put an early version in a singer’s hands and watch where they get stuck.
@@ -8,10 +10,10 @@ I built this interactive vision board with ChatGPT for the Handshake AI Skills S
 
 ## Explore the board
 
-- Choose a photo to open a story. Swipe or use the arrows to change stories. Press Escape or choose Close to return to the board.
-- Browse eleven possible Washington hikes by difficulty. Follow the park links for route information and check current conditions before a trip.
+- Choose a photo to open a story. Switch between my starting point and the moment I picture in 2027. Swipe or use the arrows to change stories. Press Escape or choose Close to return to the board.
+- Browse eleven possible Washington hikes by difficulty. Scroll the trail carousel and expand individual notes. Follow the park links for route information and check current conditions before a trip.
 - Switch seasons to see my monthly milestones.
-- Add up to three goals and first steps, choose a background and download a PNG for a phone, social post or desktop.
+- Add up to three goals and first steps, try a first-step suggestion, pick a design and use a preset or your own photograph and download a PNG for a phone, social post or desktop.
 
 ## Run locally
 
