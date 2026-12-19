@@ -20,7 +20,7 @@
       property="og:image"
       content="https://michael49728.github.io/the-steps-ahead-2027/assets/cover.jpg"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <header id="top">
@@ -162,56 +162,28 @@
               maxlength="44"
               placeholder="A reminder for the year"
           /></label>
-          <details class="custom">
-            <summary>Customize your card</summary>
-            <div class="pairing">
-              <label
-                >Design<select id="design">
-                  <option>Horizon</option>
-                  <option>Postcard</option>
-                  <option>Journal</option>
-                </select></label
-              ><label
-                >Typeface<select id="font">
-                  <option>Classic serif</option>
-                  <option>Modern sans</option>
-                  <option>Monospace</option>
-                </select></label
-              >
+          <div class="controls">
+            <div class="choice">
+              <strong>Background</strong><span id="chosen"></span>
             </div>
-            <div class="pairing">
-              <label>Photograph<select id="photo"></select></label
-              ><label
-                >Lettering<select id="ink">
-                  <option>Light</option>
-                  <option>Dark</option>
-                </select></label
-              >
+            <div id="pictures" role="group" aria-label="Background"></div>
+            <input
+              hidden
+              type="file"
+              id="local"
+              accept="image/jpeg,image/png,image/webp"
+            /><button id="upload" type="button">Use my own photo</button>
+            <div id="notice" role="status"></div>
+            <div class="choice">
+              <strong>Format</strong><span id="dimensions"></span>
             </div>
-            <label
-              >Use a photo from your device<input
-                id="local"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-            /></label>
-            <div role="status" id="notice"></div>
-            <label
-              >Text position<select id="placement">
-                <option>Automatic</option>
-                <option>Top left</option>
-                <option>Center</option>
-                <option>Bottom right</option>
-              </select></label
-            >
-          </details>
-          <label
-            >Format<select id="size">
-              <option>Phone · 1080 × 1920</option>
-              <option>Social · 1080 × 1350</option>
-              <option>Desktop · 1920 × 1080</option>
-            </select></label
-          >
-          <button class="pill">Download PNG ↓</button>
+            <div id="formats" role="group" aria-label="Format">
+              <button type="button">Phone</button
+              ><button type="button">Social</button
+              ><button type="button">Desktop</button>
+            </div>
+            <button id="save" class="pill" disabled>Download PNG ↓</button>
+          </div>
         </form>
         <div id="preview">
           <div id="device" class="phone">
@@ -366,7 +338,7 @@
       </details>
       <a href="#top">Back to the beginning ↑</a>
     </footer>
-    <script src="assets/card-photos.js"></script>
-    <script src="script.js"></script>
+    <script src="assets/card-photos.js?v=8"></script>
+    <script src="script.js?v=8"></script>
   </body>
 </html>

@@ -1348,3 +1348,118 @@ footer > a {
     grid-template-columns: 1fr 1fr;
   }
 }
+#local[hidden],
+#create [hidden] {
+  display: none !important;
+}
+.controls {
+  margin-top: 12px;
+}
+.choice {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: baseline;
+  margin: 16px 0 10px;
+  font-size: 15px;
+}
+.choice span {
+  color: var(--dim);
+  font-size: 13px;
+}
+#pictures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  padding: 3px;
+}
+#pictures button {
+  padding: 0;
+  position: relative;
+  border: none;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1.7;
+}
+#pictures img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#pictures button[aria-pressed="true"] {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+#pictures button[aria-pressed="true"]:after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #172026;
+  color: white;
+}
+#formats {
+  display: flex;
+  gap: 5px;
+  background: #80808020;
+  border-radius: 14px;
+  padding: 5px;
+}
+#formats button {
+  flex: 1;
+  padding: 10px 2px;
+  border: 0;
+  margin: 0;
+  font-size: 15px;
+  min-height: 44px;
+}
+#formats [aria-pressed="true"],
+#upload[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--bg);
+}
+#upload {
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+#save {
+  margin-top: 22px;
+  width: 100%;
+  background: var(--gold);
+  color: var(--bg);
+}
+#preview #device.desktop,
+#preview #device.social {
+  width: 100%;
+}
+#preview #device.desktop canvas,
+#preview #device.social canvas {
+  width: 100%;
+  max-height: none;
+  height: auto;
+}
+.editor {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 5%;
+}
+@media (max-width: 700px) {
+  .editor {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #pictures button {
+    aspect-ratio: 1.36;
+  }
+  #preview #device.social {
+    width: min(100%, 24svh);
+  }
+  #preview #device.desktop {
+    width: min(100%, 54svh);
+  }
+}

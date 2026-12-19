@@ -474,28 +474,6 @@ const cv = $("card"),
   ctx = cv.getContext("2d"),
   form = document.querySelector("form"),
   fields = $("fields");
-const backdrops = [9, 13, 11, 2, 3, 8, 12, 7].map((x, i) => {
-  let im = new Image();
-  $("photo").add(
-    new Option(
-      [
-        "Mount Rainier",
-        "Reflection Lakes",
-        "Winter meadow",
-        "Sunrise",
-        "Autumn trail",
-        "Wildflowers",
-        "Forest",
-        "Comet Falls",
-      ][i],
-    ),
-  );
-  im.onload = () => {
-    if (i === $("photo").selectedIndex) draw();
-  };
-  im.src = photos[x];
-  return im;
-});
 function idea(text) {
   const rules = [
     [
@@ -519,37 +497,103 @@ function idea(text) {
     "Set aside 15 minutes tomorrow to begin."
   );
 }
-let photoJob = 0;
+const backgrounds = [9, 13, 11, 2, 3, 8, 12, 7];
+const titles = [
+  "Mount Rainier",
+  "Reflection Lakes",
+  "Winter meadow",
+  "Sunrise",
+  "Autumn trail",
+  "Wildflowers",
+  "Forest",
+  "Comet Falls",
+];
+const sizes = [
+  [1080, 1920, "Phone"],
+  [1080, 1350, "Social"],
+  [1920, 1080, "Desktop"],
+];
+let selected = 0,
+  format = 0,
+  job = 0,
+  loading = false;
+const pictures = backgrounds.map((id, i) => {
+  const button = document.createElement("button"),
+    im = new Image();
+  button.type = "button";
+  button.title = titles[i];
+  button.setAttribute("aria-label", titles[i]);
+  im.alt = "";
+  im.onload = () => {
+    if (selected === i) draw();
+  };
+  im.src = photos[id];
+  button.append(im);
+  button.onclick = () => {
+    job++;
+    loading = false;
+    selected = i;
+    $("notice").textContent = "";
+    draw();
+  };
+  $("pictures").append(button);
+  return im;
+});
+$("upload").onclick = () => $("local").click();
 $("local").onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const job = ++photoJob;
-  const url = URL.createObjectURL(file),
+  const token = ++job;
+  loading = true;
+  $("save").disabled = true;
+  $("notice").textContent = "Opening photo…";
+  const src = URL.createObjectURL(file),
     im = new Image();
   try {
-    im.src = url;
+    im.src = src;
     await im.decode();
-    if (job !== photoJob) return;
-    if (backdrops.length === 8)
-      $("photo").add(new Option("My photo", "personal"));
-    backdrops[8] = im;
-    $("photo").selectedIndex = 8;
-    $("notice").textContent = "Your photo stays on this device.";
-    draw();
+    if (token !== job) return;
+    pictures[8] = im;
+    selected = 8;
+    $("notice").textContent = "";
   } catch {
-    $("notice").textContent = "Choose a readable JPG, PNG or WebP file.";
+    if (token === job)
+      $("notice").textContent =
+        "Couldn’t open this photo. Try a JPG, PNG or WebP.";
   } finally {
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(src);
     e.target.value = "";
+    if (token === job) {
+      loading = false;
+      draw();
+    }
   }
 };
+[...$("formats").children].forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      format = i;
+      draw();
+    }),
+);
 function draw() {
-  const fmt = $("size").selectedIndex,
-    w = (cv.width = [1080, 1080, 1920][fmt]),
-    h = (cv.height = [1920, 1350, 1080][fmt]);
-  $("device").className = ["phone", "social", "desktop"][fmt];
-  const im = backdrops[$("photo").selectedIndex];
-  if (!im?.naturalWidth) return;
+  const [w, h, name] = sizes[format],
+    im = pictures[selected],
+    desktop = format === 2;
+  $("device").className = name.toLowerCase();
+  $("dimensions").textContent = w + " × " + h + " px";
+  $("chosen").textContent = titles[selected] || "Your photo";
+  [...$("formats").children].forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === format),
+  );
+  [...$("pictures").children].forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === selected),
+  );
+  $("upload").setAttribute("aria-pressed", selected === 8);
+  $("save").disabled = loading || !im.naturalWidth;
+  cv.width = w;
+  cv.height = h;
+  if (!im.naturalWidth) return;
   const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
   ctx.drawImage(
     im,
@@ -558,78 +602,49 @@ function draw() {
     scale * im.naturalWidth,
     scale * im.naturalHeight,
   );
-  const dark = $("ink").selectedIndex,
-    mode = $("design").selectedIndex,
-    place = $("placement").selectedIndex;
-  const face = ["Georgia", "Arial", "monospace"][$("font").selectedIndex];
-  const ink = dark ? "#211e1a" : "#fffaf2",
-    accent = dark ? "#6d3613" : "#ffdaac",
-    base = dark ? "253,244,226" : "14,19,26";
   const rows = [...fields.children],
-    bh = 300 + rows.length * 204;
-  const x = place === 2 ? (w - 900) / 2 : place === 3 ? w - 980 : 80;
-  const y =
-    place === 1
-      ? 85
-      : place === 2
-        ? (h - bh) / 2
-        : place === 3
-          ? h - bh - 85
-          : fmt === 2
-            ? 85
-            : h - bh - 110;
-  ctx.save();
-  ctx.translate(x, y);
-  if (mode === 0) {
-    const g = ctx.createLinearGradient(0, -350, 0, bh + 340);
-    [0, 0.3, 0.7, 1].forEach((v, j) =>
-      g.addColorStop(
-        v,
-        "rgba(" + base + "," + [0.1, 0.76, 0.82, 0.15][j] + ")",
-      ),
-    );
-    ctx.fillStyle = g;
-    ctx.fillRect(-x, -y, w, h);
+    motto = $("motto").value.trim();
+  const left = desktop ? 105 : 78,
+    gap = desktop ? 204 : 218;
+  const height = 225 + (motto ? 65 : 0) + gap * rows.length;
+  const top = desktop
+    ? (h - height) / 2
+    : h - height - (format === 0 ? 160 : 100);
+  const shade = desktop
+    ? ctx.createLinearGradient(0, 0, w, 0)
+    : ctx.createLinearGradient(0, Math.max(0, top - 425), 0, h);
+  if (desktop) {
+    shade.addColorStop(0, "#08101bf7");
+    shade.addColorStop(0.51, "#08101bd9");
+    shade.addColorStop(0.81, "#08101b12");
   } else {
-    ctx.fillStyle = "rgba(" + base + "," + (mode === 1 ? 0.88 : 0.78) + ")";
-    ctx.fillRect(-42, -35, 984, bh + 70);
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = mode === 1 ? 2 : 7;
-    if (mode === 1) ctx.strokeRect(-24, -17, 948, bh + 34);
-
-    if (mode === 2) {
-      ctx.fillStyle = accent;
-      ctx.fillRect(-42, -35, 7, bh + 70);
-    }
+    shade.addColorStop(0, "#08101b08");
+    shade.addColorStop(425 / (h - top + 425), "#08101bd6");
+    shade.addColorStop(1, "#08101bf5");
   }
-  const center = mode === 1;
-  ctx.textAlign = center ? "center" : "left";
-  function line(t, dy, size, color = ink, font = face) {
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, w, h);
+  const gold = "#ffdaa8",
+    white = "#fffaf3";
+  function line(text, y, size, face = "Arial", color = white) {
+    ctx.font = size + "px " + face;
+    while (ctx.measureText(text).width > 920 && size > 30)
+      ctx.font = --size + "px " + face;
     ctx.fillStyle = color;
-    ctx.font = size + "px " + font;
-    while (ctx.measureText(t).width > 895 && size > 27)
-      ctx.font = --size + "px " + font;
-    ctx.fillText(t, center ? 450 : 0, dy, 895);
+    ctx.fillText(text, left, y, 920);
   }
-  line(
-    mode === 2 ? "F I E L D   N O T E S" : "M Y   V I S I O N",
-    45,
-    26,
-    accent,
-    "Arial",
-  );
-  line("2027", 175, 134);
-  line($("motto").value.trim(), 240, 38);
+  line("M Y   V I S I O N", top + 34, 27, "Arial", gold);
+  line("2027", top + 177, 158, "Georgia");
+  if (motto) line(motto, top + 245, 43, "Georgia");
   rows.forEach((row, i) => {
-    const [a, b] = row.querySelectorAll("input"),
-      top = 280 + i * 204;
-    ctx.fillStyle = accent;
-    ctx.fillRect(center ? 380 : 0, top, center ? 140 : 900, 2);
-    line("0" + (i + 1), top + 47, 25, accent, "Arial");
-    line(a.value.trim() || "My goal", top + 110, 53);
-    line(b.value.trim(), top + 165, 36, ink, face);
+    let [goal, step] = row.querySelectorAll("input");
+    const y = top + 225 + (motto ? 65 : 0) + gap * i;
+    ctx.fillStyle = "#ffffff65";
+    ctx.fillRect(left, y, 915, 2);
+    line("0" + (i + 1), y + 46, 29, "Arial", gold);
+    line(goal.value.trim() || "My goal", y + 116, 64, "Georgia");
+    line(step.value.trim(), y + 172, 42, "Arial", "#f1efeb");
   });
-  ctx.restore();
 }
 function refresh() {
   $("remove").hidden = fields.children.length === 1;
@@ -684,12 +699,12 @@ $("sample").onclick = () => {
 form.onsubmit = (e) => {
   e.preventDefault();
   draw();
-  if (!backdrops[$("photo").selectedIndex].naturalWidth) {
+  if (loading || !pictures[selected].naturalWidth) {
     alert("Please wait for the photograph to load, then download again.");
     return;
   }
   let a = document.createElement("a");
-  a.download = "My-Vision-2027.png";
+  a.download = "My-Vision-2027-" + sizes[format][2] + ".png";
   a.href = cv.toDataURL();
   a.click();
 };
