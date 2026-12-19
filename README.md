@@ -12,8 +12,8 @@ I built this interactive vision board with ChatGPT for the Handshake AI Skills S
 
 - Choose a photo to open a story. Switch between my starting point and the moment I picture in 2027. Swipe or use the arrows to change stories. Press Escape or choose Close to return to the board.
 - Browse eleven possible Washington hikes by difficulty. Scroll the trail carousel and expand individual notes. Follow the park links for route information and check current conditions before a trip.
-- Switch seasons to see my monthly milestones.
-- Add up to three goals and first steps, try a first-step suggestion, choose a background or your own photo, then download a PNG for a phone, social post or desktop.
+- Switch seasons to see my monthly milestones and open my letter to December 2027.
+- Add up to three goals and first steps, try a first-step suggestion, choose a background or your own photo, preview the result, then download a PNG for a phone, social post or desktop.
 
 ## Run locally
 

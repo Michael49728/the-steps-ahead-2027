@@ -237,7 +237,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:after {
-  content: " ＋";
+  content: " +";
 }
 details[open] summary:after {
   content: " −";
@@ -1462,4 +1462,43 @@ footer > a {
   #preview #device.desktop {
     width: min(100%, 54svh);
   }
+}
+
+.openStory {
+  position:absolute; top:12px; right:12px; width:32px; height:32px;
+  display:grid; place-items:center; color:white; background:#16191ac4;
+  border:1px solid #ffffff80; border-radius:50%; font:19px Arial;
+}
+#mosaic button:is(:hover,:focus-visible) .openStory { background:#f3c698; color:#201f1c }
+#mosaic button:focus-visible .tilepic { transform:scale(1.05) }
+.pathway {
+  display:grid; grid-template-columns:repeat(3,1fr); padding:0; list-style:none;
+  margin:34px 0 36px; color:var(--dim); font-size:clamp(12px,1.6vw,16px)
+}
+.pathway li {position:relative; text-align:center; padding-top:17px}
+.pathway li::before {content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--gold)}
+.pathway li:first-child::before {left:50%}
+.pathway li:last-child::before {right:50%}
+.pathway li::after {content:"";position:absolute;top:-4px;left:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+.pathway b {display:block;color:var(--ink);font:clamp(21px,3vw,34px) Georgia;margin-bottom:4px}
+#letter summary {display:flex; align-items:center;gap:20px;font:normal clamp(22px,3.3vw,40px)/1.15 Georgia;letter-spacing:-.03em}
+#letter summary svg {flex:none}
+#letter summary:after {margin-left:auto;font:24px Arial}
+#letter article {max-width:610px;margin:32px auto 0;font:clamp(18px,2vw,22px)/1.55 Georgia}
+#letter article p {font:inherit;color:inherit}
+#letter article i {color:var(--gold)}
+#inspect {display:none}
+#proof {padding:14px; border:1px solid var(--line); border-radius:16px;background:var(--bg);color:var(--ink)}
+#proof::backdrop {background:#101216df}
+#proof img {display:block;max-width:84vw;max-height:72dvh;margin:auto;border-radius:6px}
+#resume {width:100%;margin-top:12px}
+html:has(#proof[open]) {overflow:hidden}
+@media(max-width:700px){
+  #inspect {display:block;width:100%;margin-top:20px}
+  .openStory {top:7px;right:7px;width:25px;height:25px;font-size:16px}
+  #scenery small {letter-spacing:.12em;font-size:11px;line-height:1.5}
+  #letter summary {gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #mosaic button .tilepic {transition:none;transform:none!important}
 }

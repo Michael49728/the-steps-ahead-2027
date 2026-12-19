@@ -106,10 +106,7 @@ const goals = [
     "Guitar",
     "Five songs by December",
     "I’ll learn five songs I can play all the way through, with steady rhythm and clean chord changes.",
-    Array.from(
-      { length: 5 },
-      (_, i) => "Play song " + (i + 1) + " from beginning to end.",
-    ).join("|"),
+    "Learn the basic chords in my first song.|Switch between two chords without pausing.|Play one simple song from start to finish.|Keep a steady beat while changing chords.|Play five simple songs all the way through by December.",
   ],
   [
     "Adventure",
@@ -149,8 +146,6 @@ const voices = [
   ],
 ];
 const progress = [0, 0, 0, 0, 0, 0, 0]; // Update each number manually as steps are completed.
-goals[5][3] =
-  "Learn the chords to the first song and play it through.|Keep a steady pulse through song two.|Practice the hardest chord change in song three, then play the full song.|Play a fourth song without stopping.|Play all five songs in one sitting.";
 goals[6][2] =
   "I’ll plan 11 hikes and two camps, leaving room to change routes when conditions change.";
 goals[2][2] =
@@ -167,7 +162,7 @@ goals.forEach(([name, title], i) => {
     name +
     "</small><strong>" +
     title +
-    "</strong></span>";
+    ' </strong></span><span class="openStory" aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></span>';
   let p = b.firstChild;
   if (i === 0) {
     p.classList.add("campus");
@@ -368,7 +363,7 @@ function trails(f) {
       let level = i < 3 ? 0 : i < 7 ? 1 : 2;
       return f && level !== f - 1
         ? ""
-        : `<article class=route><a href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} ↗</strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a><details><summary>Trail notes</summary><p>${notes[i]}</p></details></article>`;
+        : `<article class=route><a href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a><details><summary>Trail notes</summary><p>${notes[i]}</p></details></article>`;
     })
     .join("");
   rail.scrollLeft = 0;
@@ -431,10 +426,10 @@ function season(s) {
     ["Winter", "Spring", "Summer", "Fall"][s] +
     "<small>" +
     [
-      "A snowy mountain road",
-      "A forest footbridge",
-      "A day by the sea",
-      "The turning leaves",
+      "Building discipline",
+      "Taking opportunities",
+      "Beyond my comfort zone",
+      "Finishing what I started",
     ][s] +
     "</small></span>";
   [...$("tabs").children].forEach((b, i) => (b.tabIndex = s === i ? 0 : -1));
@@ -545,7 +540,7 @@ $("local").onchange = async (e) => {
   if (!file) return;
   const token = ++job;
   loading = true;
-  $("save").disabled = true;
+  $("inspect").disabled = $("save").disabled = true;
   $("notice").textContent = "Opening photo…";
   const src = URL.createObjectURL(file),
     im = new Image();
@@ -590,7 +585,7 @@ function draw() {
     b.setAttribute("aria-pressed", i === selected),
   );
   $("upload").setAttribute("aria-pressed", selected === 8);
-  $("save").disabled = loading || !im.naturalWidth;
+  $("inspect").disabled = $("save").disabled = loading || !im.naturalWidth;
   cv.width = w;
   cv.height = h;
   if (!im.naturalWidth) return;
@@ -708,3 +703,13 @@ form.onsubmit = (e) => {
   a.href = cv.toDataURL();
   a.click();
 };
+
+const proof = $("proof");
+$("inspect").onclick = () => {
+  draw();
+  if ($("inspect").disabled) return;
+  proof.querySelector("img").src = cv.toDataURL();
+  proof.showModal();
+};
+$("resume").onclick = () => proof.close();
+proof.addEventListener("close", () => proof.querySelector("img").removeAttribute("src"));

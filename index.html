@@ -20,7 +20,7 @@
       property="og:image"
       content="https://michael49728.github.io/the-steps-ahead-2027/assets/cover.jpg"
     />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body>
     <header id="top">
@@ -47,7 +47,7 @@
         >
         <div class="links">
           <a href="#vision">My vision</a><a href="#trails">Hikes</a
-          ><a href="#seasons">Seasons</a><a href="#create">Your card ↗</a>
+          ><a href="#seasons">Seasons</a><a href="#create">Your card <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
         </div>
         <div class="actions">
           <button
@@ -76,9 +76,9 @@
         <div class="tag">My 2027 vision board</div>
         <h1>The Steps<br /><i>Ahead</i></h1>
         <p class="intro">
-          I’m Michael, an Applied Computing student at UW Bothell. This year
-          I’ll build a website for my choir, grow in my faith and get out on
-          Washington’s trails.
+          I’m Michael, an Applied Computing student at UW Bothell. In 2027,
+          I’ll finish what I start. First up, a website my choir can use
+          at rehearsal. Then I’ll work toward my first cybersecurity internship.
         </p>
         <blockquote>
           “Many are the plans in a person’s heart,<br />but it is the LORD’s
@@ -87,7 +87,7 @@
       </div>
       <div class="foot">
         <a class="pill" href="#vision">Explore my vision ↓</a
-        ><a class="pill ghost" href="#create">Create your own ↗</a>
+        ><a class="pill ghost" href="#create">Create your own <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
       </div>
     </header>
     <section id="vision">
@@ -115,9 +115,14 @@
       <small>02 &nbsp; / &nbsp; Mount Rainier National Park, WA</small>
       <h2>Eleven trails, <i>one mountain.</i></h2>
       <p>
-        I’ll start with short walks, then work up to longer climbs. I’ll make
-        time for winter and summer camp, too.
+        I’ll start with a short walk at Nisqually Vista. By September, I’d love to
+        hike all the way to Summerland. I’ll see how I feel after Glacier Basin.
       </p>
+      <ol class="pathway" aria-label="Three hikes I’ll use to gauge my progress">
+        <li><b>1.2 mi</b>Nisqually Vista</li>
+        <li><b>7 mi</b>Glacier Basin</li>
+        <li><b>8.4 mi</b>Summerland</li>
+      </ol>
       <div class="tabs" id="filters"></div>
       <div class="trailbar">
         <span id="total" aria-live="polite"></span>
@@ -132,7 +137,7 @@
         National Park Service guides. Difficulty reflects my own goals. Dates
         depend on snow, road access and
         <a href="https://www.nps.gov/mora/planyourvisit/conditions.htm"
-          >park conditions ↗</a
+          >park conditions <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
         >.
       </p>
     </section>
@@ -142,6 +147,20 @@
       <div class="tabs" id="tabs"></div>
       <div id="scenery"></div>
       <div id="months" aria-live="polite"></div>
+    </section>
+    <section id="letter">
+      <details>
+        <summary><svg width="37" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="36" height="26" rx="3"/><path d="M2 3L19 17L36 3M2 25L14 13M36 25L24 13"/></svg>
+          <span>A letter to my December 2027 self</span></summary>
+        <article>
+          <p>Dear Michael,</p>
+          <p>Did someone at rehearsal pull out their phone, find the song and start practicing without needing your help? I hope you got to see that.</p>
+          <p>Which song can you play now that you used to stumble through? Who was with you on your favorite hike?</p>
+          <p>I wonder which plans changed. When they did, did you trust God with the next step? Did you still make time for the people you love?</p>
+          <p>Whatever you finished this year, I hope you remember the people who helped you get there.</p>
+          <i>Michael · December 2026</i>
+        </article>
+      </details>
     </section>
     <section id="create">
       <small>04 &nbsp; / &nbsp; Your turn</small>
@@ -153,7 +172,7 @@
       <div class="editor">
         <form autocomplete="off">
           <div id="fields"></div>
-          <button type="button" id="add">＋ Add a goal</button>
+          <button type="button" id="add">+ Add a goal</button>
           <button type="button" id="remove" hidden>Remove last</button>
           <button type="button" id="sample">Try an example</button>
           <label
@@ -182,6 +201,7 @@
               ><button type="button">Social</button
               ><button type="button">Desktop</button>
             </div>
+            <button id="inspect" type="button" aria-haspopup="dialog" disabled>Preview my card</button>
             <button id="save" class="pill" disabled>Download PNG ↓</button>
           </div>
         </form>
@@ -197,6 +217,10 @@
         </div>
       </div>
     </section>
+    <dialog id="proof" aria-label="Card preview">
+      <img alt="Your card as it will appear in the PNG" />
+      <button id="resume" autofocus>Back to editing</button>
+    </dialog>
     <footer>
       <div id="dusk">
         <blockquote>
@@ -208,14 +232,14 @@
         <h3>Michael Portash</h3>
         <p>Applied Computing · University of Washington Bothell</p>
         <a href="https://github.com/michael49728" target="_blank" rel="noopener"
-          >GitHub ↗</a
+          >GitHub <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
         >
         &nbsp;
         <a
           href="https://www.linkedin.com/in/michael-portash-759518283/"
           target="_blank"
           rel="noopener"
-          >LinkedIn ↗</a
+          >LinkedIn <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
         >
       </div>
       <details id="credits">
@@ -238,7 +262,7 @@
               href="https://www.nps.gov/places/nisqually-vista-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Nisqually Vista ↗</a
+              >Nisqually Vista <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -246,7 +270,7 @@
               href="https://www.nps.gov/places/emmons-vista-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Emmons Vista ↗</a
+              >Emmons Vista <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -254,7 +278,7 @@
               href="https://www.nps.gov/places/sunrise-sourdough-ridge-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Sunrise Nature Trail ↗</a
+              >Sunrise Nature Trail <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -262,7 +286,7 @@
               href="https://www.nps.gov/places/bench-and-snow-lake-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Bench & Snow Lakes ↗</a
+              >Bench & Snow Lakes <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -270,7 +294,7 @@
               href="https://www.nps.gov/places/tipsoo-lake.htm"
               target="_blank"
               rel="noopener"
-              >Tipsoo Lake ↗</a
+              >Tipsoo Lake <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -278,7 +302,7 @@
               href="https://www.nps.gov/mora/planyourvisit/sunrise.htm"
               target="_blank"
               rel="noopener"
-              >Sourdough Ridge, Sunrise area and Mount Rainier at dawn ↗</a
+              >Sourdough Ridge, Sunrise area and Mount Rainier at dawn <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -286,7 +310,7 @@
               href="https://www.nps.gov/places/comet-falls-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Comet Falls ↗</a
+              >Comet Falls <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -294,7 +318,7 @@
               href="https://www.nps.gov/mora/planyourvisit/paradise.htm"
               target="_blank"
               rel="noopener"
-              >Paradise meadow · M. Larson ↗</a
+              >Paradise meadow · M. Larson <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -302,7 +326,7 @@
               href="https://www.nps.gov/places/summerland-trailhead.htm"
               target="_blank"
               rel="noopener"
-              >Summerland ↗</a
+              >Summerland <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -310,7 +334,7 @@
               href="https://www.nps.gov/mora/planyourvisit/winter.htm"
               target="_blank"
               rel="noopener"
-              >Winter meadow ↗</a
+              >Winter meadow <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -318,7 +342,7 @@
               href="https://www.nps.gov/mora/planyourvisit/ohanapecosh.htm"
               target="_blank"
               rel="noopener"
-              >Eastside Trail · C. Roundtree ↗</a
+              >Eastside Trail · C. Roundtree <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
           <li>
@@ -326,7 +350,7 @@
               href="https://www.nps.gov/places/reflection-lakes.htm"
               target="_blank"
               rel="noopener"
-              >Reflection Lakes ↗</a
+              >Reflection Lakes <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></a
             >
           </li>
         </ul>
@@ -338,7 +362,7 @@
       </details>
       <a href="#top">Back to the beginning ↑</a>
     </footer>
-    <script src="assets/card-photos.js?v=8"></script>
-    <script src="script.js?v=8"></script>
+    <script src="assets/card-photos.js?v=9"></script>
+    <script src="script.js?v=9"></script>
   </body>
 </html>
