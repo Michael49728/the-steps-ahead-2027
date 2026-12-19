@@ -4,14 +4,14 @@
 
 ![The Steps Ahead, a sunset over the water](assets/cover.jpg)
 
-One moment I picture for 2027 is a choir member opening my website on their phone, finding the right song and hearing their part before rehearsal. My first step is to put an early version in a singer’s hands and watch where they get stuck.
+I’m building a website for the choir I sing with. I picture someone at home opening a score on their phone and playing the recording to practice their part. When we meet for rehearsal, we can focus on singing together.
 
 I built this interactive vision board with ChatGPT for the Handshake AI Skills Studio 2027 Vision Board Challenge. Each of my seven goals pairs a moment I can picture with steps I can take this year.
 
 ## Explore the board
 
 - Choose a photo to open a story. Switch between my starting point and the moment I picture in 2027. Swipe or use the arrows to change stories. Press Escape or choose Close to return to the board.
-- Browse eleven possible Washington hikes by difficulty. Scroll the trail carousel and expand individual notes. Follow the park links for route information and check current conditions before a trip.
+- Browse eleven possible Washington hikes by difficulty. Explore six featured hikes, reveal the other five or filter by difficulty. Open each trail’s notes for my plans. Follow the park links for route information and check current conditions before a trip.
 - Switch seasons to see my monthly milestones and open my letter to December 2027.
 - Add up to three goals and first steps, try a first-step suggestion, choose a background or your own photo, preview the result, then download a PNG for a phone, social post or desktop.
 

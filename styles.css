@@ -771,7 +771,7 @@ li::marker {
   background: linear-gradient(28deg, #110c18e3, transparent 52%);
 }
 #scenery.autumn small {
-  max-width: 55%;
+  max-width: 100%;
 }
 @media (max-width: 850px) {
   #mosaic button:first-child .campus {
@@ -1035,32 +1035,13 @@ header:after {
   font-size: 15px;
   color: var(--dim);
 }
-.trailbar button {
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  font-size: 22px;
-}
 button:disabled {
   opacity: 0.32;
   cursor: default;
 }
-#routes {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 0 0 24px;
-  scrollbar-color: var(--gold) transparent;
-  scrollbar-width: thin;
-  align-items: flex-start;
-}
-.route {
-  flex: 0 0 calc((100% - 36px) / 3);
-  min-width: 0;
-  scroll-snap-align: start;
-}
+#routes { align-items:start; padding-bottom:20px }
+.route { min-width:0 }
+#moreTrails:not([hidden]) { display:block; margin:4px auto 24px; padding:12px 24px; border-radius:32px; color:var(--gold) }
 .route a {
   display: block;
 }
@@ -1250,7 +1231,7 @@ footer > a {
   }
   #total {
     font-size: 13px;
-    max-width: 55%;
+    max-width: 100%;
   }
   #preview {
     top: 0;
@@ -1501,4 +1482,17 @@ html:has(#proof[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
   #mosaic button .tilepic {transition:none;transform:none!important}
+}
+
+@media(max-width:700px){
+  #routes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route img {aspect-ratio:1.4}
+  .route strong {font-size:clamp(17px,4.7vw,21px);line-height:1.15}
+  .route small {letter-spacing:0;font-size:10px}
+  .route summary {min-height:44px}
+  .route details {margin-top:8px;padding-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #scenery img {animation:seasonFade .55s ease-out}
+  @keyframes seasonFade {from{opacity:.6}to{opacity:1}}
 }

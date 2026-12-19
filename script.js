@@ -86,15 +86,15 @@ const goals = [
   ],
   [
     "Development",
-    "Building for my choir",
-    "I’ll put an early version of my choir website in singers’ hands and let their feedback guide what I build next.",
-    "Share a first version during the first few months.|Watch a singer find a song, open the score and play the audio on a phone.|Ask what slowed them down.|Use a quarter break to fix the biggest issue and test again.",
+    "A website for our choir",
+    "I’ll share the website with a few choir members early in the year and use a quarter break to improve it.",
+    "Send a few singers the link in February.|Ask them to find a song on their phones and practice at home with the score and recording.|Ask which parts of the website were hard to use.|Use a quarter break to fix the biggest issue and test again.",
   ],
   [
     "Personal growth",
     "Learning to be consistent",
-    "I’ll build routines that help me start earlier and arrive without rushing.",
-    "Try a week of waking at 7 AM and going to bed before 11 PM.|Plan tomorrow’s first task each evening for a week.|Start an assignment the day I receive it.|Leave enough time to arrive 5–10 minutes early for a week.",
+    "I’ll work on procrastination by starting assignments the day I get them, even if I only have ten minutes.",
+    "Try a week of waking at 7 AM and going to bed before 11 PM.|Plan tomorrow’s first task each evening for a week.|Open the next assignment and write down the first step before I leave campus.|Leave enough time to arrive 5–10 minutes early for a week.",
   ],
   [
     "Faith",
@@ -125,8 +125,8 @@ const voices = [
     "I picture my first summer internship in cybersecurity. Someone asks how a packet gets across the network, and I can walk them through it.",
   ],
   [
-    "I’m building a place where singers can find their music. My first version only needs to do a few things well.",
-    "I hand a singer my phone before rehearsal. They find tonight’s song, open the score and hear their part without asking me where to tap.",
+    "I’m building a website for the choir I sing with. I want us to have the sheet music and recordings together when we practice at home.",
+    "I picture someone at home listening to a tricky passage on their phone and following along with the score. At rehearsal, we get to hear how our parts fit together.",
   ],
   [
     "I know the feeling of leaving five minutes late and hoping I can make it up on the way. I want to change what happens the night before.",
@@ -148,8 +148,6 @@ const voices = [
 const progress = [0, 0, 0, 0, 0, 0, 0]; // Update each number manually as steps are completed.
 goals[6][2] =
   "I’ll plan 11 hikes and two camps, leaving room to change routes when conditions change.";
-goals[2][2] =
-  "I’ll release a simple choir website early in the year and save the larger improvements for breaks between quarters.";
 goals[4][2] =
   "I’ll read all 66 books of the Bible and check my progress at the end of each month.";
 const prefers = matchMedia("(prefers-reduced-motion: reduce)");
@@ -317,74 +315,53 @@ const notes = [
   "This is my longer practice hike before Summerland.",
   "My longest planned outing. I’ll reassess after Glacier Basin.",
 ];
-const rail = $("routes");
-function trailStatus() {
-  const count = rail.children.length;
-  const miles = hikes
-    .filter((h, i) => {
-      const f = [...$("filters").children].findIndex(
-        (b) => b.getAttribute("aria-pressed") === "true",
-      );
-      return !f || f === (i < 3 ? 1 : i < 7 ? 2 : 3);
-    })
-    .reduce((a, h) => a + h[1], 0);
-  $("total").textContent =
-    count + " trails · " + miles.toFixed(1) + " planned miles";
-  updateArrows();
-}
-function updateArrows() {
-  $("backTrail").disabled = rail.scrollLeft < 2;
-  $("nextTrail").disabled =
-    rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-}
-function slideTrail(d) {
-  rail.scrollBy({
-    left: d * (rail.children[1].offsetLeft - rail.children[0].offsetLeft),
-    behavior: prefers.matches ? "instant" : "smooth",
-  });
-}
-$("backTrail").onclick = () => slideTrail(-1);
-$("nextTrail").onclick = () => slideTrail(1);
-rail.onscroll = updateArrows;
-window.addEventListener("resize", updateArrows);
-rail.onkeydown = (e) => {
-  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-    e.preventDefault();
-    slideTrail(e.key === "ArrowLeft" ? -1 : 1);
-  }
-};
-
+const featured = [0, 2, 3, 4, 9, 10];
+const trailOrder = [...featured, ...hikes.map((_,i)=>i).filter(i=>!featured.includes(i))];
+const difficulty = i => i < 3 ? 0 : i < 7 ? 1 : 2;
+const more = $("moreTrails");
+let expanded = false;
 function trails(f) {
   [...$("filters").children].forEach((b, i) =>
     b.setAttribute("aria-pressed", i === f),
   );
-  $("routes").innerHTML = hikes
-    .map(([name, mi, gain, ref, img, caption, m], i) => {
-      let level = i < 3 ? 0 : i < 7 ? 1 : 2;
-      return f && level !== f - 1
-        ? ""
-        : `<article class=route><a href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a><details><summary>Trail notes</summary><p>${notes[i]}</p></details></article>`;
+  const matching = trailOrder.filter(i => !f || difficulty(i) === f - 1);
+  const visible = f || expanded ? matching : featured;
+  const miles = matching.reduce((sum,i) => sum + hikes[i][1], 0);
+  $("total").textContent = f ? matching.length + " hikes · " + miles.toFixed(1) + " mi" :
+    (expanded ? "All hikes" : "6 featured hikes") + " · " + miles.toFixed(1) + " mi across all 11";
+  more.hidden = !!f;
+  more.setAttribute("aria-expanded", String(expanded));
+  more.textContent = expanded ? "Show fewer hikes" : "Show 5 more hikes";
+  $("routes").innerHTML = visible.map(i => {
+      const [name, mi, gain, ref, img, caption, m] = hikes[i];
+      const level = difficulty(i);
+      return `<article class=route><a href="${refs[ref]}" target="_blank" rel=noopener><img loading=lazy src="${photos[img]}" alt="${caption}"><div><small>${levels[level]} · ${m}</small><strong>${name} <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3M4 3H13V12"/></svg></strong><span>${mi} mi &nbsp; / &nbsp; ↑ ${gain.toLocaleString("en-US")} ft</span><div class=muted>Photo · ${caption}</div></div></a><details><summary>Trail notes</summary><p>${notes[i]}</p></details></article>`;
     })
     .join("");
-  rail.scrollLeft = 0;
-  trailStatus();
 }
-["All 11", "Easy 3", "Moderate 4", "Difficult 4"].forEach((x, i) => {
+more.onclick = () => {
+  expanded = !expanded;
+  trails(0);
+  const target = expanded ? $("routes").children[featured.length].querySelector("a") : more;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:expanded ? "start" : "center",behavior:"instant"});
+};
+["Overview", "Easy 3", "Moderate 4", "Difficult 4"].forEach((x, i) => {
   let b = document.createElement("button");
   b.textContent = x;
-  b.onclick = () => trails(i);
+  b.onclick = () => { expanded = false; trails(i); };
   $("filters").append(b);
 });
 trails(0);
 const plan = [
-  [3, "Test my morning routine for a week."],
-  [2, "Bring the first version to choir practice."],
+  [1, "Apply for summer cybersecurity internships and set aside a weekend for winter camp."],
+  [2, "Share the website with choir members and ask how practicing at home went."],
   [1, "Practice an interview with a friend."],
-  [0, "Plan the quarter around major assignments."],
+  [0, "Plan the quarter and start each assignment the day I get it."],
   [5, "Play my first song all the way through."],
   [4, "Reach the halfway point in my reading."],
   [6, "Make time for summer camp and a trail day."],
-  [2, "Use the break to test the changes with singers."],
+  [2, "Ask singers to try the updated site at home over the break."],
   [1, "Try a timed CCNA practice exam."],
   [0, "Review my remaining degree requirements."],
   [5, "Put together a five-song set."],
@@ -605,20 +582,26 @@ function draw() {
   const top = desktop
     ? (h - height) / 2
     : h - height - (format === 0 ? 160 : 100);
-  const shade = desktop
-    ? ctx.createLinearGradient(0, 0, w, 0)
-    : ctx.createLinearGradient(0, Math.max(0, top - 425), 0, h);
+  // Feather the shading around the text and preserve the rest of the photo.
+  ctx.save();
   if (desktop) {
-    shade.addColorStop(0, "#08101bf7");
-    shade.addColorStop(0.51, "#08101bd9");
-    shade.addColorStop(0.81, "#08101b12");
+    ctx.translate(left + 300, top + height / 2);
+    ctx.scale(930, height / 2 + 360);
+    const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    shade.addColorStop(0, "#08101bb0");
+    shade.addColorStop(.48, "#08101b91");
+    shade.addColorStop(1, "#08101b00");
+    ctx.fillStyle = shade;
+    ctx.fillRect(-1, -1, 2, 2);
   } else {
-    shade.addColorStop(0, "#08101b08");
-    shade.addColorStop(425 / (h - top + 425), "#08101bd6");
-    shade.addColorStop(1, "#08101bf5");
+    const shade = ctx.createLinearGradient(0, Math.max(0, top - 370), 0, h);
+    shade.addColorStop(0, "#08101b00");
+    shade.addColorStop(370 / (h - top + 370), "#08101b9c");
+    shade.addColorStop(1, "#08101bc7");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, w, h);
   }
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
   const gold = "#ffdaa8",
     white = "#fffaf3";
   function line(text, y, size, face = "Arial", color = white) {
@@ -626,7 +609,12 @@ function draw() {
     while (ctx.measureText(text).width > 920 && size > 30)
       ctx.font = --size + "px " + face;
     ctx.fillStyle = color;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.95)";
+    ctx.shadowBlur = size < 50 ? 6 : 12;
+    ctx.shadowOffsetY = 2;
     ctx.fillText(text, left, y, 920);
+    ctx.restore();
   }
   line("M Y   V I S I O N", top + 34, 27, "Arial", gold);
   line("2027", top + 177, 158, "Georgia");
@@ -635,7 +623,7 @@ function draw() {
     let [goal, step] = row.querySelectorAll("input");
     const y = top + 225 + (motto ? 65 : 0) + gap * i;
     ctx.fillStyle = "#ffffff65";
-    ctx.fillRect(left, y, 915, 2);
+    ctx.fillRect(left, y, desktop ? 580 : 780, 2);
     line("0" + (i + 1), y + 46, 29, "Arial", gold);
     line(goal.value.trim() || "My goal", y + 116, 64, "Georgia");
     line(step.value.trim(), y + 172, 42, "Arial", "#f1efeb");
