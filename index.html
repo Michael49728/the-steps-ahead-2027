@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Steps Ahead · 2027</title>
+    <meta
+      name="description"
+      content="Explore seven personal goals for 2027, follow a seasonal plan and make your own downloadable vision card."
+    />
+    <meta
+      property="og:title"
+      content="The Steps Ahead | My 2027 Vision Board"
+    />
+    <meta
+      property="og:description"
+      content="Seven goals, four seasons and a first step you can take today."
+    />
+    <meta property="og:image" content="assets/cover.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="top">
+      <img
+        id="mount"
+        src="assets/cover.webp"
+        alt="Sunset over still water between rocky headlands"
+      />
+      <nav>
+        <a class="brand" href="#top"
+          ><svg
+            width="46"
+            height="34"
+            viewBox="0 0 46 34"
+            fill="none"
+            stroke="#ffd29f"
+            stroke-width="1.6"
+          >
+            <circle cx="32" cy="8" r="4" />
+            <path
+              d="M1 28L17 5 33 28H1M25 17L30 12 45 28H32M10 15L16 13 19 17 23 14"
+            /></svg
+          >2027</a
+        >
+        <div class="links">
+          <a href="#vision">My vision</a><a href="#trails">Hikes</a
+          ><a href="#seasons">Seasons</a><a href="#create">Your card ↗</a>
+        </div>
+        <div class="actions">
+          <button
+            id="theme"
+            aria-label="Light theme"
+            aria-pressed="false"
+            title="Switch theme"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div>
+        <div class="tag">My 2027 vision board</div>
+        <h1>The Steps<br /><i>Ahead</i></h1>
+        <blockquote>
+          “Many are the plans in a person’s heart,<br />but it is the Lord’s
+          purpose that prevails.”<cite>Proverbs 19:21 · NIV</cite>
+        </blockquote>
+      </div>
+      <div class="foot">
+        <a class="pill" href="#vision">Explore my vision <b>↓</b></a
+        ><span>Seven goals &nbsp; / &nbsp; Four seasons</span>
+      </div>
+    </header>
+    <section id="vision">
+      <small>01 &nbsp; / &nbsp; The vision</small>
+      <h2>Seven things I’ll <i>work toward.</i></h2>
+      <p>
+        Open a photo to read my story. Swipe or use the arrows to explore all
+        seven.
+      </p>
+      <div id="mosaic"></div>
+      <dialog id="reader" aria-label="Goal stories">
+        <div class="bar">
+          <small id="position"></small
+          ><button id="exitStory" aria-label="Close story" autofocus>
+            Close ×
+          </button>
+        </div>
+        <div id="story" aria-live="polite"></div>
+        <div class="bar">
+          <button id="prev">← Previous</button><button id="next">Next →</button>
+        </div>
+      </dialog>
+    </section>
+    <section id="trails">
+      <small>02 &nbsp; / &nbsp; Mount Rainier National Park, WA</small>
+      <h2>Eleven trails, <i>one mountain.</i></h2>
+      <p>
+        I’ll start with short walks, then work up to longer climbs. I’ll make
+        time for winter and summer camp, too.
+      </p>
+      <div class="tabs" id="filters"></div>
+      <div id="routes"></div>
+      <p class="muted">
+        My shortlist • Round-trip miles and elevation gain from the linked
+        National Park Service guides. Difficulty reflects my own goals. Dates
+        depend on snow, road access and
+        <a href="https://www.nps.gov/mora/planyourvisit/conditions.htm"
+          >park conditions ↗</a
+        >.
+      </p>
+    </section>
+    <section id="seasons">
+      <small>03 &nbsp; / &nbsp; The timeline</small>
+      <h2>Four seasons, <i>one year.</i></h2>
+      <div class="tabs" id="tabs"></div>
+      <div id="scenery"></div>
+      <div id="months" aria-live="polite"></div>
+    </section>
+    <section id="create">
+      <small>04 &nbsp; / &nbsp; Your turn</small>
+      <h2>What will <i>you</i> do in 2027?</h2>
+      <p>
+        Choose up to three goals and a first step for each. Your words stay on
+        this page and clear when you reload.
+      </p>
+      <div class="editor">
+        <form autocomplete="off">
+          <div id="fields"></div>
+          <button type="button" id="add">＋ Add a goal</button>
+          <button type="button" id="remove" hidden>Remove last</button>
+          <button type="button" id="sample">Try an example</button>
+          <label
+            >Personal line (optional)<input
+              id="motto"
+              maxlength="44"
+              placeholder="A reminder for the year"
+          /></label>
+          <div class="row">
+            <label>Photograph<select id="photo"></select></label
+            ><label
+              >Lettering<select id="ink">
+                <option>Light</option>
+                <option>Dark</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Format<select id="size">
+              <option>Phone · 1080 × 1920</option>
+              <option>Social · 1080 × 1350</option>
+              <option>Desktop · 1920 × 1080</option>
+            </select></label
+          >
+          <button class="pill">Download PNG ↓</button>
+        </form>
+        <div id="preview">
+          <canvas
+            id="card"
+            width="1080"
+            height="1920"
+            aria-label="Live card preview"
+          ></canvas>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div id="dusk">
+        <blockquote>
+          “In their hearts humans plan their course, but the Lord establishes
+          their steps.”<cite>Proverbs 16:9 · NIV</cite>
+        </blockquote>
+      </div>
+      <a href="#top">Back to the beginning ↑</a>
+      <p class="muted">
+        Cover, campus, seasonal, adventure overlook and sunset photos from my
+        own collection. National park photography courtesy of the
+        <a href="https://www.nps.gov/mora/planyourvisit/sunrise.htm"
+          >National Park Service</a
+        >. Paradise meadow by M. Larson, Eastside Trail by C. Roundtree.<br />ChatGPT
+        generated the home lab, choir, alarm clock, Bible and guitar scenes.
+        Scripture quotations from the Holy Bible, New International Version®
+        (NIV®).<br />Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used by
+        permission. All rights reserved worldwide.
+      </p>
+    </footer>
+    <script src="assets/card-photos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
